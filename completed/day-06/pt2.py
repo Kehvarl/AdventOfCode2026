@@ -3,6 +3,7 @@ from collections import defaultdict, deque
 from itertools import product
 from pprint import pprint
 import networkx as nx
+import matplotlib.pyplot as plt
 
 with open("input.txt") as f:
     content = [x.strip() for x in f.readlines()]
@@ -72,3 +73,12 @@ for a, b in product(corners, repeat=2):
 
 print(pos['2026'][0] + offset[0])
 print(pos['2026'][1] + offset[1])
+
+pos = nx.nx_agraph.graphviz_layout(G)
+nx.draw_networkx(
+    G,
+    pos,
+    font_size=8,
+    node_color=["green" if node in ['1', '2', '3', '2026'] else "grey" for node in G],
+)
+plt.show()
