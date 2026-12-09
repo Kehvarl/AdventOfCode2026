@@ -24,23 +24,6 @@ def symbol_cons(symbol):
         out = False
     return out
 
-def can_connect (x, y, v, nx, ny, nv):
-    if v == "#" or nv == "#":
-        return False
-    elif nv == "F" and (x < nx or y > ny):
-        return False
-    elif nv == "7" and (x > nx or y > ny):
-        return False
-    elif nv == "L" and (x < nx or y < ny):
-        return False
-    elif nv == "J" and (x > nx or y < ny):
-        return False
-    elif nv == "|" and (y == ny):
-        return False
-    elif nv == "-" and (x == nx):
-        return False
-    return True
-
 def cons_symbol(cons):
     a, b = cons
     ax, ay = a
@@ -61,6 +44,25 @@ def cons_symbol(cons):
         out = "J"
 
     return out
+
+def can_connect (x, y, v, nx, ny, nv):
+    if v == "#" or nv == "#":
+        return False
+    elif nv == "F" and (x < nx or y > ny):
+        return False
+    elif nv == "7" and (x > nx or y > ny):
+        return False
+    elif nv == "L" and (x < nx or y < ny):
+        return False
+    elif nv == "J" and (x > nx or y < ny):
+        return False
+    elif nv == "|" and (y == ny):
+        return False
+    elif nv == "-" and (x == nx):
+        return False
+    return True
+
+
 
 
 grid = {}
