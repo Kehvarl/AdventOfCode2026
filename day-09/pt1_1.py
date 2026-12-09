@@ -70,22 +70,31 @@ symbols = {
     ('l', 'd'): '7',
     ('d', 'l'): '7'
 }
-for y in range(len(content)):
-    for x in range(len(content[0])):
-        if len(grid[(x,y)]) > 1:
-            cons = []
-            for n in neighbors:
-                dir, dx, dy = n
-                nx = x + dx
-                ny = y + dy
-                if (nx, ny) in grid and len(grid[(nx, ny)]) == 1:
-                    val = grid[(nx, ny)][0]
-                    #print(nx, ny, val)
-                    if val in dirs[dir]:
-                        cons.append(dir)
-            if len(cons) == 2:
-                grid[(x,y)] = [symbols[(cons[0], cons[1])]]
-            #print(x, y, grid[(x,y)], cons)
+
+changed = True
+while changed:
+    changed = False
+    for y in range(len(content)):
+        for x in range(len(content[0])):
+            if len(grid[(x,y)]) > 1:
+                cons = []
+                for n in neighbors:
+                    dir, dx, dy = n
+                    nx = x + dx
+                    ny = y + dy
+                    if (nx, ny) in grid and len(grid[(nx, ny)]) == 1:
+                        val = grid[(nx, ny)][0]
+                        #print(nx, ny, val)
+                        if val in dirs[dir]:
+                            cons.append(dir)
+
+                if len(cons) == 2:
+                    grid[(x,y)] = [symbols[(cons[0], cons[1])]]
+                    changed = True
+
+
+
+
 
 #pprint(grid)
 for y in range(len(content)):
@@ -95,7 +104,7 @@ for y in range(len(content)):
             if len(grid[(x,y)]) == 1:
                 line += grid[(x,y)][0]
             else:
-                line += str(len(grid[(x,y)]))
+                line += "." #str(len(grid[(x,y)]))
         else:
             line += " "
     print(line)
