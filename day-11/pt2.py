@@ -41,14 +41,30 @@ def process_test(t, accumulator):
         print("Unknown Command: ", t)
         return False
 
-acc = 2026
-for inst in content:
+limit = 10**30
+valid = [(2026, 2026)]
+
+for inst in reversed(content):
     _, inst = inst.split(" = ")
+    liml, limh = -limit, limit
+
     if "if" in inst:
         cmd, test = inst.split (" if ")
-        if process_test(test, acc):
-            acc = process_cmd(cmd, acc)
+        a,t,b = test.split(" ")
+        if t == "<":
+            limh = int(b) - 1
+        elif t == ">":
+            liml = int(b) + 1
     else:
-        acc = process_cmd(inst, acc)
+        a, c, b = inst.split(" ")
+        if a == "acc":
+            a = accumulator
+            b = int(b)
+        elif b == "acc":
+            a = int(a)
+            b = accumulator
+    for v1, v2 in valid:
+        a1 = v1 + int(a)
+        b1 = v2 + int(b)
 
 print(acc)
